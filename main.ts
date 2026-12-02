@@ -1,18 +1,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One Pound, One Perfect Banana Cake — make.fun bounty entry.
-// The program writes one recipe text to /output/entry.txt (UTF-8, 1-1000 chars).
-const ENTRY = `ONE POUND BANANA CAKE
-You need: 1 lb (454 g) plain flour, 1 lb (454 g) butter, 1 lb (454 g) caster sugar, 1 lb (454 g) eggs (8 large), 1 lb (454 g) very ripe bananas (4, skins black), 2 tsp baking powder, 1 tsp vanilla, a pinch of salt.
-Heat oven to 180°C (160°C fan/350°F). Butter and line a 23 cm round tin.
-Cream butter and sugar 4-5 minutes until pale and fluffy. Beat in eggs one at a time, then vanilla. Mash bananas until almost smooth; fold in. Sift in flour, baking powder, salt; fold gently until just combined.
-Bake 55-65 min until deep golden and a skewer comes out clean. Cool 15 min in the tin, then on a rack.
-Crumb: buttery, tender, damp — eat it warm, smelling of caramel and ripe banana.
-Variations: fold in 100 g dark chocolate chips for molten pockets; or brown half the butter and add cinnamon.
-Tips: bananas black-spotted or darker — green ones give no flavour; cream butter well or it rises unevenly; pull it out the moment the skewer is clean, or it dries.`;
+const recipe = `ONE POUND BANANA CAKE
+
+Heat the oven to 180C (350F). Butter and line a 20cm (8in) loaf tin.
+
+Cream 1lb (454g) soft butter with 1lb (454g) sugar for 4 min until pale and fluffy. Beat in 1lb (454g) eggs, about 4, one at a time. Mash 1lb (454g) very ripe bananas and stir them in. Fold in 1lb (454g) self-raising flour with a pinch of salt, just until no dry streaks remain. Spoon into the tin and level the top.
+
+Bake 55-60 min until deep gold and a skewer comes out clean. Cool in the tin 10 min, then turn out. The crumb is soft and buttery, the top lightly caramelised, the banana flavour deep, warm and sweet.
+
+VARIATIONS: Stir in a handful of dark chocolate chips and a pinch of cinnamon. Or swap half the sugar for brown sugar and add chopped walnuts.
+
+TIPS: Use bananas that are black-flecked and soft - unripe fruit gives no flavour. Do not overmix once the flour goes in, or the cake turns tough and flat. Bake on the lowest shelf so the middle rises evenly and stays moist.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
-console.log(`wrote ${ENTRY.length} characters to ${join(outDir, "entry.txt")}`);
+writeFileSync(join(outDir, "entry.txt"), recipe, "utf8");
+console.log(`Wrote ${recipe.length} characters to ${join(outDir, "entry.txt")}`);
